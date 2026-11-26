@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DompetKu — Anggaran Rumah Tangga</title>
+<meta name="description" content="DompetKu: catat pemasukan dan pengeluaran, atur anggaran tiap kategori, pantau target tabungan, dan lihat tren keuangan keluarga — semuanya tersimpan di peramban Anda.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#/dashboard"><span class="brand-mark">Rp</span> DompetKu</a>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav id="main-nav" aria-label="Navigasi utama">
+      <a href="#/dashboard">Dasbor</a>
+      <a href="#/transaksi">Transaksi</a>
+      <a href="#/anggaran">Anggaran</a>
+      <a href="#/kategori">Kategori</a>
+      <a href="#/tujuan">Target &amp; Laporan</a>
+    </nav>
+    <div class="search-box">
+      <input id="site-search" type="search" placeholder="Cari transaksi, kategori, halaman…" aria-label="Cari">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</header>
+<main id="view"></main>
+<footer class="site-footer">
+  <p>DompetKu — anggaran rumah tangga. Data contoh (Keluarga Santoso, Jakarta) tersimpan di peramban Anda lewat localStorage dan tidak dikirim ke mana pun.</p>
+  <p><button class="btn small" id="reset-demo" type="button">Kembalikan ke data contoh</button></p>
+</footer>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="charts.js"></script>
+<script src="pages.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

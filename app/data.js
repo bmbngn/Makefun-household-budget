@@ -1,0 +1,85 @@
+// DompetKu — data contoh untuk satu rumah tangga.
+// Semua angka di sini adalah CONTOH yang konsisten satu sama lain (kategori
+// dijumlahkan dari transaksi, saldo = pemasukan − pengeluaran). Bukan data
+// resmi BPS atau data nyata sebuah keluarga — labelnya "Rumah tangga contoh".
+
+const DEMO = {
+  household: {
+    name: "Keluarga Santoso",
+    city: "Jakarta",
+    members: 4,
+    note: "Ayah, ibu, dan dua anak. Data contoh bulan November 2026.",
+  },
+  month: "2026-11",
+  monthLabel: "November 2026",
+  categories: [
+    { id: "gaji", name: "Gaji & Pendapatan", kind: "income", color: "#1b7f5a", icon: "💼" },
+    { id: "belanja", name: "Belanja Harian", kind: "expense", color: "#e07b39", icon: "🛒" },
+    { id: "transport", name: "Transportasi", kind: "expense", color: "#2f6fb2", icon: "🚌" },
+    { id: "rumah", name: "Perumahan", kind: "expense", color: "#7a5fb0", icon: "🏠" },
+    { id: "tagihan", name: "Tagihan & Utilitas", kind: "expense", color: "#c29a1b", icon: "💡" },
+    { id: "pendidikan", name: "Pendidikan", kind: "expense", color: "#0f766e", icon: "📚" },
+    { id: "kesehatan", name: "Kesehatan", kind: "expense", color: "#c0392b", icon: "🩺" },
+    { id: "hiburan", name: "Hiburan & Gaya Hidup", kind: "expense", color: "#d63384", icon: "🎬" },
+    { id: "tabungan", name: "Tabungan", kind: "expense", color: "#2e7d32", icon: "🐷" },
+  ],
+  // Batas bulanan per kategori. Total batas = Rp 11.700.000 = total pemasukan.
+  budgets: {
+    belanja: 3000000,
+    transport: 1200000,
+    rumah: 2500000,
+    tagihan: 900000,
+    pendidikan: 1500000,
+    kesehatan: 500000,
+    hiburan: 600000,
+    tabungan: 1500000,
+  },
+  goals: [
+    { id: "g1", name: "Dana Darurat", target: 20000000, saved: 7500000, note: "6 bulan pengeluaran pokok" },
+    { id: "g2", name: "Liburan Keluarga ke Bandung", target: 6000000, saved: 2400000, note: "Rencana berangkat Juni 2027" },
+    { id: "g3", name: "Laptop untuk Anak", target: 8000000, saved: 1200000, note: "Untuk belajar dan tugas sekolah" },
+  ],
+  // Tren bulan sebelumnya (tersimpan); bulan berjalan dihitung langsung
+  // dari transaksi supaya selalu cocok dengan angka di dasbor.
+  trend: [
+    { month: "Jun 2026", key: "2026-06", income: 11400000, expense: 9650000 },
+    { month: "Jul 2026", key: "2026-07", income: 11700000, expense: 10120000 },
+    { month: "Agu 2026", key: "2026-08", income: 11700000, expense: 9980000 },
+    { month: "Sep 2026", key: "2026-09", income: 12100000, expense: 10450000 },
+    { month: "Okt 2026", key: "2026-10", income: 11700000, expense: 10050000 },
+  ],
+  transactions: [
+    { id: "t01", date: "2026-11-01", kind: "income", category: "gaji", note: "Gaji Budi Santoso", amount: 8500000 },
+    { id: "t02", date: "2026-11-01", kind: "expense", category: "rumah", note: "Kontrakan bulanan", amount: 2500000 },
+    { id: "t03", date: "2026-11-02", kind: "expense", category: "pendidikan", note: "SPP sekolah anak", amount: 850000 },
+    { id: "t04", date: "2026-11-02", kind: "expense", category: "belanja", note: "Pasar Minggu — sayur & lauk", amount: 185000 },
+    { id: "t05", date: "2026-11-03", kind: "expense", category: "hiburan", note: "Langganan streaming", amount: 65000 },
+    { id: "t06", date: "2026-11-03", kind: "expense", category: "transport", note: "Bensin motor (Pertalite)", amount: 120000 },
+    { id: "t07", date: "2026-11-04", kind: "expense", category: "belanja", note: "Superindo — belanja mingguan", amount: 420000 },
+    { id: "t08", date: "2026-11-05", kind: "income", category: "gaji", note: "Usaha online Sari", amount: 3200000 },
+    { id: "t09", date: "2026-11-05", kind: "expense", category: "tagihan", note: "Listrik PLN", amount: 385000 },
+    { id: "t10", date: "2026-11-06", kind: "expense", category: "transport", note: "Parkir & tol", amount: 85000 },
+    { id: "t11", date: "2026-11-06", kind: "expense", category: "tabungan", note: "Transfer ke tabungan", amount: 1000000 },
+    { id: "t12", date: "2026-11-07", kind: "expense", category: "belanja", note: "Indomaret — kebutuhan dapur", amount: 96500 },
+    { id: "t13", date: "2026-11-07", kind: "expense", category: "kesehatan", note: "Apotek — obat flu", amount: 125000 },
+    { id: "t14", date: "2026-11-08", kind: "expense", category: "tagihan", note: "Air PAM", amount: 145000 },
+    { id: "t15", date: "2026-11-09", kind: "expense", category: "belanja", note: "Pasar Minggu — buah & ikan", amount: 210000 },
+    { id: "t16", date: "2026-11-09", kind: "expense", category: "pendidikan", note: "Buku & alat tulis", amount: 175000 },
+    { id: "t17", date: "2026-11-10", kind: "expense", category: "transport", note: "Gojek — antar anak sekolah", amount: 150000 },
+    { id: "t18", date: "2026-11-11", kind: "expense", category: "tagihan", note: "Internet IndiHome", amount: 275000 },
+    { id: "t19", date: "2026-11-12", kind: "expense", category: "belanja", note: "Superindo — belanja mingguan", amount: 385000 },
+    { id: "t20", date: "2026-11-13", kind: "expense", category: "pendidikan", note: "Les matematika", amount: 300000 },
+    { id: "t21", date: "2026-11-14", kind: "expense", category: "transport", note: "Bensin motor", amount: 120000 },
+    { id: "t22", date: "2026-11-15", kind: "expense", category: "belanja", note: "Warung makan siang keluarga", amount: 145000 },
+    { id: "t23", date: "2026-11-15", kind: "expense", category: "hiburan", note: "Nonton bioskop keluarga", amount: 180000 },
+    { id: "t24", date: "2026-11-16", kind: "expense", category: "tagihan", note: "Pulsa & paket data", amount: 50000 },
+    { id: "t25", date: "2026-11-17", kind: "expense", category: "transport", note: "KRL Commuterline bulanan", amount: 210000 },
+    { id: "t26", date: "2026-11-18", kind: "expense", category: "belanja", note: "Pasar — beras 10 kg & minyak", amount: 178000 },
+    { id: "t27", date: "2026-11-19", kind: "expense", category: "kesehatan", note: "Periksa dokter anak", amount: 200000 },
+    { id: "t28", date: "2026-11-20", kind: "expense", category: "tabungan", note: "Dana darurat", amount: 500000 },
+    { id: "t29", date: "2026-11-21", kind: "expense", category: "belanja", note: "Superindo — belanja mingguan", amount: 402000 },
+    { id: "t30", date: "2026-11-22", kind: "expense", category: "transport", note: "Gojek — belanja", amount: 96000 },
+    { id: "t31", date: "2026-11-23", kind: "expense", category: "hiburan", note: "Makan di luar — akhir pekan", amount: 240000 },
+    { id: "t32", date: "2026-11-24", kind: "expense", category: "belanja", note: "Indomaret — susu & roti", amount: 88000 },
+  ],
+};
